@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "AdminSettings": {
+      "title": "Admin Settings",
+      "description": "System admin security parameters and configurations",
+      "type": "object",
+      "properties": {
+        "adminPin": {
+          "type": "string",
+          "description": "Secure access PIN for the organization admin ledger"
+        }
+      },
+      "required": ["adminPin"]
+    },
+    "Donation": {
+      "title": "Donation Record",
+      "description": "A benevolent funding payment received from a donor",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the donation"
+        },
+        "donorName": {
+          "type": "string",
+          "description": "Name of the donor entity"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Amount donated in PKR"
+        },
+        "date": {
+          "type": "string",
+          "description": "Standard ISO or YYYY-MM-DD date representation"
+        },
+        "notes": {
+          "type": "string",
+          "description": "General notes or donor intention"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Name of the channel, e.g. Easypaisa, JazzCash, Direct Cash, Bank Transfer"
+        }
+      },
+      "required": ["id", "donorName", "amount", "date", "paymentMethod"]
+    },
+    "Disbursement": {
+      "title": "Disbursement Record",
+      "description": "An educational aid payout sent supportively to an anonymized student",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the disbursement record"
+        },
+        "recipientName": {
+          "type": "string",
+          "description": "Full name of the recipient student (Censored on public routes)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Amount disbursed in PKR"
+        },
+        "date": {
+          "type": "string",
+          "description": "Standard YYYY-MM-DD date representation"
+        },
+        "purpose": {
+          "type": "string",
+          "description": "Specific supportive use category or reason for aid"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Confidential internal admin audit notes"
+        }
+      },
+      "required": ["id", "recipientName", "amount", "date", "purpose"]
+    }
+  },
+  "firestore": {
+    "settings/{settingId}": {
+      "schema": "AdminSettings",
+      "description": "Main settings collection containing admin verification credentials"
+    },
+    "donations/{donationId}": {
+      "schema": "Donation",
+      "description": "List of all indexed donor contributions"
+    },
+    "disbursements/{disbursementId}": {
+      "schema": "Disbursement",
+      "description": "Ledger entries of students educational aid payouts"
+    }
+  }
+}

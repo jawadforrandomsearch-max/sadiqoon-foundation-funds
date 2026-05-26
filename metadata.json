@@ -1,0 +1,6 @@
+{
+  "name": "Sadiqoon Foundation",
+  "description": "Educational Support Platform & Financial Transparency Portal for Sadiqoon Foundation supporting students in need.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
